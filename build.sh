@@ -26,7 +26,7 @@ LIB=libs/jump3r-android.jar
 if [ ! -f $LIB ]; then
   mkdir -p libs
   if [ ! -f vendor/jump3r.jar ]; then
-    echo "缺 vendor/jump3r.jar：自己去 https://git.iem.at/sciss/jump3r 取 1.0.5 放这儿（仓库里不带这个 jar）"; exit 1
+    echo "缺 vendor/jump3r.jar：从 https://git.iem.at/sciss/jump3r 取 1.0.5 放到 vendor/ 下"; exit 1
   fi
   cp vendor/jump3r.jar $LIB
   zip -q -d $LIB 'META-INF/*' || true

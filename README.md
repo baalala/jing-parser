@@ -1,6 +1,6 @@
 # 鲸解析（jing）
 
-包名 `com.mingyue.jing`，v1.2。安卓上贴一条抖音链接，把里面的媒体解析出来下载，顺带能把视频的音轨单独抽出来转成 MP3。纯原生、零第三方库、没有 gradle，`bash build.sh` 编到底，产物 220KB 左右。
+包名 `com.mingyue.jing`，v1.2。安卓上贴一条抖音链接，把里面的媒体解析出来下载，顺带能把视频的音轨单独抽出来转成 MP3。纯原生、除了一个 jump3r 之外零第三方库、没有 gradle，`bash build.sh` 编到底，产物 220KB 左右。
 
 ## 一个坑值得单说：MP3 编码
 
@@ -24,9 +24,11 @@
 | `Prefs.java` | 只存两样：抖音 cookie、上次输入 |
 | `Ui.java` | 白底大字、按钮够大的手搭控件 |
 
-## 第三方依赖（仓库里**不含**）
+## 第三方依赖
 
-`vendor/jump3r.jar` 是 jump3r 1.0.5（`de.sciss`，上游 <https://git.iem.at/sciss/jump3r>），用来做纯 Java 的 LAME 编码。本仓库没有把它一起公开，需要自己从上游取一份放到 `vendor/jump3r.jar`，许可条款请以上游为准并自行核对；`build.sh` 会用它在 `libs/` 下现造一个去掉 `META-INF` 的安卓版本，`libs/` 也在 .gitignore 里。
+`vendor/jump3r.jar` 是 jump3r 1.0.5（`de.sciss`，上游 <https://git.iem.at/sciss/jump3r>），用来做纯 Java 的 LAME 编码，这份原样存在仓库里（353,082 字节，SHA-256 `89a5894eee514f9e86a61f01d59b2665af6eddcc25b01accc86514bae16f0054`）。许可条款以上游为准，本仓库没去改它。
+
+`build.sh` 会拿它在 `libs/` 下现造一个去掉 `META-INF` 的安卓版本 `libs/jump3r-android.jar`，那是构建产物、写在 .gitignore 里，不用提交。
 
 ## 编译
 
